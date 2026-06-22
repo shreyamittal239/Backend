@@ -2,16 +2,21 @@ const express = require("express")
 
 const app = express() // server instance create karna
 
-app.get('/' , (req , res ) => {
-    res.send("Hello World")
+app.use(express.json())
+
+const notes = []
+
+app.post("/notes",(req , res) => {
+    console.log(req.body)
+
+    notes.push(req.body)
+    res.send("note created")
+} )
+
+app.get("/notes" , (req,res) => {
+    res.send(notes)
 })
 
-app.get('/about' , (req, res) => {
-    res.send("This is about page")
-})
-
-app.get('/home' , (req , res ) => {
-    res.send("this is home page")
-})
-
-app.listen(3000) // server start krna
+app.listen(3000, () => {
+    console.log("Server is running on the port3000")
+}) // server start krna
